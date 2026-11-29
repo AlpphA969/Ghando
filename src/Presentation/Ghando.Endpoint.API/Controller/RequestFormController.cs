@@ -12,7 +12,7 @@ public class RequestFormController :  ControllerBase
     
     public RequestFormController(IRequestFormService service)
     {
-        this._service = service;
+        _service = service;
     }
 
     [HttpPost]
@@ -21,7 +21,9 @@ public class RequestFormController :  ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        var result = await this._service.AddRequestFormAsync(dto, cancellationToken);
+        var result = await _service.AddRequestFormAsync(
+            dto, 
+            cancellationToken);
         return result;
     }
     
