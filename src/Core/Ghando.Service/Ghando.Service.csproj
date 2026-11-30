@@ -14,7 +14,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\Infrastructure\Infrastructure\Infrastructure.csproj" />
       <ProjectReference Include="..\Ghando.Entity\Ghando.Entity.csproj" />
     </ItemGroup>
 

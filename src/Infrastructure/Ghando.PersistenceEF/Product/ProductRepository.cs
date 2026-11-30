@@ -39,6 +39,10 @@ public class ProductRepository : IProductsRepository
                 
                 Description = p.Description,
                 
+                CreatedAt = p.CreatedAt,
+                
+                UpdatedAt = p.UpdatedAt,
+                
                 Categories = p.ProductCategories.Select( pc => pc.CategoryId).ToList()
             })
             .ToPagedListAsync(pagination, cancellationToken);

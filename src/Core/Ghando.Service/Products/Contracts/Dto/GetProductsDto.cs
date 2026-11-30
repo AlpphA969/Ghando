@@ -12,6 +12,10 @@ public class GetProductsDto
 
     public List<Guid> Categories { get; set; } = [];
     
+    public DateTime CreatedAt { get; set; }
+    
+    public DateTime? UpdatedAt { get; set; }
+    
     public string? ImageUrl { get; set; }
     
 }
