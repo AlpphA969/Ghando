@@ -11,5 +11,8 @@ public class ServiceModule : Module
             .Where(type => type.Name.EndsWith("Service"))
             .AsImplementedInterfaces()
             .InstancePerLifetimeScope();
+        
+        
+       
     }
 }

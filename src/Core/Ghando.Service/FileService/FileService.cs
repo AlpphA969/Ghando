@@ -39,7 +39,7 @@ public class FileService : IFileService
         
         await file.CopyToAsync(fileStream);
         
-        return Path.Combine(FileSetting.BaseUrl,fileName);
+        return fileName;
         
         
         

@@ -13,20 +13,22 @@ namespace Ghando.Service.Products;
 public class ProductService : IProductService
 {
     private  readonly  IProductsRepository _repository;
-    private  readonly  IUnitOfWork _unitOfWork;
     private readonly ICategoryRepository _categories;
-    
+    private readonly IBaseUrlService  _baseUrlService;
     private readonly IFileService _fileService;
+    private  readonly  IUnitOfWork _unitOfWork;
 
     public ProductService(
         IProductsRepository repository, 
         IUnitOfWork unitOfWork ,  
-        ICategoryRepository categories, IFileService fileService)
+        ICategoryRepository categories, IFileService fileService,
+        IBaseUrlService baseUrlService)
     {
         _repository = repository;
         _unitOfWork = unitOfWork;
         _categories =   categories;
         _fileService = fileService;
+        _baseUrlService = baseUrlService;
     }
     
     
@@ -50,6 +52,7 @@ public class ProductService : IProductService
         if (categoriesCount != categoryIds.Count)
         {
             return ProductExceptions.CategoryNotFound;
+            
         }
 
         var product = new Product
@@ -96,6 +99,12 @@ public class ProductService : IProductService
         var products = await _repository.GetProducts(
             pagination, 
             cancellationToken);
+        
+        foreach (var p in products.Items)
+        {
+            p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
+            
+        }
 
         return products;
     }

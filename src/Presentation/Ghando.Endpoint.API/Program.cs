@@ -15,6 +15,7 @@ public class Program
 
         // Add services to the container.
         builder.Services.AddAuthorization();
+        builder.Services.AddHttpContextAccessor();
 
         builder.Host.UseServiceProviderFactory(
             new AutofacServiceProviderFactory());
