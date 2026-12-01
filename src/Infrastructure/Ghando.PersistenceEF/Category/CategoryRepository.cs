@@ -30,9 +30,14 @@ public class CategoryRepository  : ICategoryRepository
             cancellationToken);
         return result;
     }
-         
 
-
-
-
+    public async Task<bool> IsCategoryExistsByTitleAsync(
+        string title,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _categories
+            .AnyAsync(c => c.Title == title , cancellationToken);
+        
+        return result;
+    }
 }

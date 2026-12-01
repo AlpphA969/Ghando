@@ -12,6 +12,10 @@ public interface ICategoryRepository
         List<Guid> ids, 
         CancellationToken cancellationToken = default);
 
+    Task<bool> IsCategoryExistsByTitleAsync(
+        string title,
+        CancellationToken cancellationToken = default);
+
 
 
 }
