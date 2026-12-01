@@ -1,4 +1,3 @@
-using Ghando.Entity;
 using Ghando.PersistenceEF.Extensions;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
@@ -11,21 +10,21 @@ namespace Ghando.PersistenceEF.Product;
 public class ProductRepository : IProductsRepository
 {
     private readonly DbSet<Entity.Product> _products;
-    private readonly DbSet<ProductCategory> _productCategories;
-    
+
+
     public ProductRepository(EFDataContext context)
     {
-        _productCategories = context.Set<ProductCategory>();
+
         _products = context.Set<Entity.Product>();
     }
-    
+
     public async Task<Guid> AddProduct(Entity.Product product,
         CancellationToken cancellationToken = default)
     {
         var result = await _products.AddAsync(product,
             cancellationToken);
-        
-        return result.Entity.Id; 
+
+        return result.Entity.Id;
     }
 
     public async Task<PagedListResult<GetProductsDto>> GetProducts(
@@ -35,44 +34,43 @@ public class ProductRepository : IProductsRepository
         return await _products.Select(p => new GetProductsDto
             {
                 Id = p.Id,
-                
+
                 Name = p.Name,
-                
+
                 ImageUrl = p.ImageUrl,
-                
+
                 Description = p.Description,
-                
+
                 CreatedAt = p.CreatedAt,
-                
+
                 UpdatedAt = p.UpdatedAt,
-                
-                Categories = p.ProductCategories.Select( pc => pc.CategoryId).ToList()
+
+                Categories = p.ProductCategories.Select(pc => pc.CategoryId).ToList()
             })
             .ToPagedListAsync(pagination, cancellationToken);
     }
 
     public async Task<PagedListResult<SearchProductDto>> SearchProduct(
-        string search, 
-        PaginationDto pagination, 
+        string search,
+        PaginationDto pagination,
         CancellationToken cancellationToken = default)
     {
-        return await _productCategories
-            .Where(p => p.Product.Name.Contains(search) || 
-                        p.Product.Description.Contains(search) ||
-                        p.Category.Title.Contains(search))
+        var products = await _products
+            .Where(p => p.Description != null && 
+                        (p.Name.Contains(search) || 
+                         p.Description.Contains(search)))
             .OrderBy(p => p.Id)
             .Select(p => new SearchProductDto
             {
-                Id = p.ProductId,
-                Name = p.Product.Name,
-                Description = p.Product.Description,
-                ImageUrl = p.Product.ImageUrl,
-                CategoryIds = p.Product.
-                    ProductCategories.
-                    Select( pc => pc.CategoryId).ToList()
-                
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                ImageUrl = p.ImageUrl,
+                CategoryIds = p.ProductCategories.Select(pc => pc.CategoryId).ToList()
             })
             .ToPagedListAsync(pagination, cancellationToken);
+        
+        return products;
     }
 
     public async Task<bool> IsProductExistsByName(string name,
