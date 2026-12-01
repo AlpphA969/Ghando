@@ -1,4 +1,7 @@
 using Ghando.Entity;
+using Ghando.Service.Categories.Contracts.Dto;
+using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 
 namespace Ghando.Service.Categories.Contracts;
 
@@ -14,6 +17,10 @@ public interface ICategoryRepository
 
     Task<bool> IsCategoryExistsByTitleAsync(
         string title,
+        CancellationToken cancellationToken = default);
+
+    Task<PagedListResult<GetCategoryDto>> GetCategoriesAsync(
+        PaginationDto paginationDto,
         CancellationToken cancellationToken = default);
 
 

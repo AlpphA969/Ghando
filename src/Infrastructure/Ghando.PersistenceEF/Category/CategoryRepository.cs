@@ -1,4 +1,8 @@
+using Ghando.PersistenceEF.Extensions;
 using Ghando.Service.Categories.Contracts;
+using Ghando.Service.Categories.Contracts.Dto;
+using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ghando.PersistenceEF.Category;
@@ -39,6 +43,21 @@ public class CategoryRepository  : ICategoryRepository
         var result = await _categories
             .AnyAsync(c => c.Title == title , cancellationToken);
         
+        return result;
+    }
+
+    public Task<PagedListResult<GetCategoryDto>> GetCategoriesAsync(
+        PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        var result =
+            _categories
+                .Select(c=> new GetCategoryDto
+                {
+                    Id = c.Id,
+                    Title = c.Title,
+                })
+                .ToPagedListAsync(pagination, cancellationToken);
         return result;
     }
 }
