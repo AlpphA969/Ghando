@@ -18,4 +18,7 @@ public static class ProductExceptions
         ErrorType.InvalidInput,
         "عبارت جستجو نمی‌تواند خالی باشد.");
 
+    public static Error ProductAlreadyExists => new Error(
+        "CategoryAlreadyExists", ErrorType.InvalidInput, "محصول وجود دارد");
+
 }

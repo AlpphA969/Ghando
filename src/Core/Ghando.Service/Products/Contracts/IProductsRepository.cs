@@ -14,10 +14,14 @@ public interface IProductsRepository
     Task<PagedListResult<GetProductsDto>> GetProducts(
         PaginationDto pagination,
         CancellationToken cancellationToken = default);
-    
+
     Task<PagedListResult<SearchProductDto>> SearchProduct(
-        string search, 
+        string search,
         PaginationDto pagination,
+        CancellationToken cancellationToken = default);
+    
+    Task<bool> IsProductExistsByName(
+        string name,
         CancellationToken cancellationToken = default);
         
 }

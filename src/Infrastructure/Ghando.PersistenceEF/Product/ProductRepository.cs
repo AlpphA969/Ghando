@@ -74,4 +74,12 @@ public class ProductRepository : IProductsRepository
             })
             .ToPagedListAsync(pagination, cancellationToken);
     }
+
+    public async Task<bool> IsProductExistsByName(string name,
+        CancellationToken cancellationToken = default)
+    {
+        var result =
+            await _products.AnyAsync(p => p.Name == name, cancellationToken);
+        return result;
+    }
 }

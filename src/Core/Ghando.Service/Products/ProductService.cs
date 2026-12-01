@@ -42,6 +42,14 @@ public class ProductService : IProductService
         {
             return ProductExceptions.CategoryRequired();
         }
+
+        var isProductExsitsByName =
+            await _repository.IsProductExistsByName(dto.Name,
+                cancellationToken);
+        if (isProductExsitsByName)
+        {
+            return ProductExceptions.ProductAlreadyExists;
+        }
         
         var categoryIds =   dto.CategoryIds.Distinct().ToList();
 
