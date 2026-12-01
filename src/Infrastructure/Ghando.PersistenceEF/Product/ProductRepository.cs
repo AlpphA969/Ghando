@@ -67,7 +67,7 @@ public class ProductRepository : IProductsRepository
                 Name = p.Product.Name,
                 Description = p.Product.Description,
                 ImageUrl = p.Product.ImageUrl,
-                CategoryTitles = p.Product.
+                CategoryIds = p.Product.
                     ProductCategories.
                     Select( pc => pc.CategoryId).ToList()
                 
