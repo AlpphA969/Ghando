@@ -110,12 +110,16 @@ public class ProductService : IProductService
     }
 
     public async Task<Result<PagedListResult<SearchProductDto>>> SearchProduct(
-        string name, 
+        string search, 
         PaginationDto pagination, 
         CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(search))
+        {
+            return ProductExceptions.SearchTermRequired;
+        }
         var products = await _repository.SearchProduct(
-            name.Trim(),
+            search.Trim(),
             pagination,
             cancellationToken);
         

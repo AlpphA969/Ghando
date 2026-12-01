@@ -41,12 +41,12 @@ public class ProductController : ControllerBase
     
     [HttpGet("search")]
     public async Task<Result<PagedListResult<SearchProductDto>>> SearchProductAsync(
-        [FromQuery] string name,
+        [FromQuery] string search,
         [FromQuery] PaginationDto pagination,
         CancellationToken cancellationToken = default)
     {
         return await _productService.SearchProduct(
-            name,
+            search,
             pagination, 
             cancellationToken);
     }
