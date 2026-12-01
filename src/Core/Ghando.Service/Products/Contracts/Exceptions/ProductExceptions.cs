@@ -12,6 +12,10 @@ public static class ProductExceptions
     public static Error CategoryRequired() => new Error("CategoryRequired",
         ErrorType.InvalidInput,
         "برای ایجاد محصول، انتخاب حداقل یک دسته‌بندی الزامی است");
-
+    
+    public static Error SearchTermRequired => new(
+        "SearchTermRequired",
+        ErrorType.InvalidInput,
+        "عبارت جستجو نمی‌تواند خالی باشد.");
 
 }

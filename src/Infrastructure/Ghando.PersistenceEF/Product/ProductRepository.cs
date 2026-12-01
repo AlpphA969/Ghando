@@ -1,3 +1,4 @@
+using Ghando.Entity;
 using Ghando.PersistenceEF.Extensions;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
@@ -10,9 +11,11 @@ namespace Ghando.PersistenceEF.Product;
 public class ProductRepository : IProductsRepository
 {
     private readonly DbSet<Entity.Product> _products;
+    private readonly DbSet<ProductCategory> _productCategories;
     
     public ProductRepository(EFDataContext context)
     {
+        _productCategories = context.Set<ProductCategory>();
         _products = context.Set<Entity.Product>();
     }
     
@@ -44,6 +47,30 @@ public class ProductRepository : IProductsRepository
                 UpdatedAt = p.UpdatedAt,
                 
                 Categories = p.ProductCategories.Select( pc => pc.CategoryId).ToList()
+            })
+            .ToPagedListAsync(pagination, cancellationToken);
+    }
+
+    public async Task<PagedListResult<SearchProductDto>> SearchProduct(
+        string search, 
+        PaginationDto pagination, 
+        CancellationToken cancellationToken = default)
+    {
+        return await _productCategories
+            .Where(p => p.Product.Name.Contains(search) || 
+                        p.Product.Description.Contains(search) ||
+                        p.Category.Title.Contains(search))
+            .OrderBy(p => p.Id)
+            .Select(p => new SearchProductDto
+            {
+                Id = p.ProductId,
+                Name = p.Product.Name,
+                Description = p.Product.Description,
+                ImageUrl = p.Product.ImageUrl,
+                CategoryIds = p.Product.
+                    ProductCategories.
+                    Select( pc => pc.CategoryId).ToList()
+                
             })
             .ToPagedListAsync(pagination, cancellationToken);
     }

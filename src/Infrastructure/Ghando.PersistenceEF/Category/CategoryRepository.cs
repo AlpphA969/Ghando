@@ -21,12 +21,13 @@ public class CategoryRepository  : ICategoryRepository
         
         return result.Entity.Id;
     }
-
+ 
     public async Task<int> CountByIdsAsync(
         List<Guid> ids,
         CancellationToken cancellationToken = default) {
         
-        var result =  await _categories.CountAsync(c =>  ids.Contains(c.Id),
+        var result =  await _categories.CountAsync(c =>  
+                ids.Contains(c.Id),
             cancellationToken);
         return result;
     }
