@@ -3,6 +3,7 @@ using Ghando.Service.Categories.Contracts;
 using Ghando.Service.Categories.Contracts.Dto;
 using Ghando.Service.Categories.Contracts.Exceptions;
 using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 
 namespace Ghando.Service.Categories;
 
@@ -39,6 +40,15 @@ public class CategoryService : ICategoryService
         var result = await _repository.AddAsync(category, cancellationToken);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
+        return result;
+    }
+
+    public async Task<Result<PagedListResult<GetCategoryDto>>> GetCategoriesAsync(
+        PaginationDto pagination, CancellationToken cancellationToken)
+    {
+
+        var result =
+            await _repository.GetCategoriesAsync(pagination, cancellationToken);
         return result;
     }
 }
