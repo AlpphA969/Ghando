@@ -14,5 +14,10 @@ public interface IProductsRepository
     Task<PagedListResult<GetProductsDto>> GetProducts(
         PaginationDto pagination,
         CancellationToken cancellationToken = default);
+    
+    Task<PagedListResult<SearchProductDto>> SearchProduct(
+        string name, 
+        PaginationDto pagination,
+        CancellationToken cancellationToken = default);
         
 }

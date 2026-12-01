@@ -15,4 +15,9 @@ public interface IProductService
         PaginationDto pagination,
         CancellationToken cancellationToken = default);
     
+    Task<Result<PagedListResult<SearchProductDto>>> SearchProduct(
+        string name,
+        PaginationDto pagination,
+        CancellationToken cancellationToken = default);
+    
 }

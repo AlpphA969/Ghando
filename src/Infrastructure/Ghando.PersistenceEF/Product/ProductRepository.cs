@@ -47,4 +47,22 @@ public class ProductRepository : IProductsRepository
             })
             .ToPagedListAsync(pagination, cancellationToken);
     }
+
+    public async Task<PagedListResult<SearchProductDto>> SearchProduct(
+        string name, 
+        PaginationDto pagination, 
+        CancellationToken cancellationToken = default)
+    {
+        return await _products
+            .Where(p => p.Name.Contains(name))
+            .OrderBy(p => p.Name)
+            .Select(p => new SearchProductDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                ImageUrl = p.ImageUrl
+            })
+            .ToPagedListAsync(pagination, cancellationToken);
+    }
 }

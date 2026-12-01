@@ -108,4 +108,24 @@ public class ProductService : IProductService
 
         return products;
     }
+
+    public async Task<Result<PagedListResult<SearchProductDto>>> SearchProduct(
+        string name, 
+        PaginationDto pagination, 
+        CancellationToken cancellationToken = default)
+    {
+        var products = await _repository.SearchProduct(
+            name.Trim(),
+            pagination,
+            cancellationToken);
+        
+        foreach (var p in products.Items)
+        {
+            p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
+            
+        }
+        
+        return products;
+        
+    }
 }

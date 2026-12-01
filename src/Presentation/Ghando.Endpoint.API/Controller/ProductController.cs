@@ -38,4 +38,16 @@ public class ProductController : ControllerBase
 
         return result;
     }
+    
+    [HttpGet("search")]
+    public async Task<Result<PagedListResult<SearchProductDto>>> SearchProductAsync(
+        [FromQuery] string name,
+        [FromQuery] PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        return await _productService.SearchProduct(
+            name,
+            pagination, 
+            cancellationToken);
+    }
 }
