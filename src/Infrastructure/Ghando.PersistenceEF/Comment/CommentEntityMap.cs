@@ -21,7 +21,10 @@ public class CommentEntityMap :IEntityTypeConfiguration<Entity.Comment>
         
         builder.Property(x => x.LastName).HasMaxLength(100).IsRequired();
 
-        builder.Property(x => x.Status);
+        builder.Property(x => x.Status)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();;
         
         builder.Property(x => x.Text).HasMaxLength(2000).IsRequired();
         

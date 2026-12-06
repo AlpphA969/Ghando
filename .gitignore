@@ -3,7 +3,12 @@
 
 # Secrets / environment
 .env
-
+**/bin
+**/obj
+.git
+.idea
+**/.env
+**/wwwroot/uploads/*
 # User-specific files
 *.suo
 *.user

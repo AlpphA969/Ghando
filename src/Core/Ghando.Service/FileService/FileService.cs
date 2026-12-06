@@ -34,6 +34,8 @@ public class FileService : IFileService
         var fileName = Guid.NewGuid() + fileExtension;
         
         var fullPath = Path.Combine(filePath , fileName);
+        
+        Directory.CreateDirectory(Directory.GetCurrentDirectory() + "/wwwroot/uploads");
 
         await using FileStream fileStream = new FileStream(fullPath , FileMode.Create);
         

@@ -1,6 +1,6 @@
 using FluentMigrator.Runner;
 using Microsoft.Extensions.DependencyInjection;
-
+using DotNetEnv;
 namespace Migrations;
 
 public class Runner
@@ -8,8 +8,9 @@ public class Runner
     
     static void Main(string[] args)
     {
+        if (File.Exists(".env")) Env.Load();
         var connectionString =
-            "Host=localhost;Port=5432;Database=ghando;Username=postgres;Password=P@ssw0rd23";
+            Environment.GetEnvironmentVariable("CONNECTION_STRING");
 
         using var serviceProvider = new ServiceCollection()
             .AddFluentMigratorCore()

@@ -19,7 +19,8 @@ public class Comment : Abstract.Entity
 
 public enum Status
 {
+    Pending,
     Approved,
     Rejected ,
-    Pending
+    
 }

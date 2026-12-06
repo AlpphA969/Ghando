@@ -10,6 +10,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentation", "Presentation", "{83275C89-EA30-4430-B138-B207938483C2}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{F4B8C668-401E-4C7D-AB40-361DD4F65630}"
+	ProjectSection(SolutionItems) = preProject
+		.env = .env
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ghando.Entity", "src\Core\Ghando.Entity\Ghando.Entity.csproj", "{AAE2FA5C-838C-45FF-9B7C-193E8DFCF541}"
 EndProject

@@ -110,8 +110,10 @@ public class ProductService : IProductService
         
         foreach (var p in products.Items)
         {
-            p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
-            
+            if (p.ImageUrl != null)
+            {
+                p.ImageUrl = _baseUrlService.BaseUrl+ p.ImageUrl;
+            }
         }
 
         return products;
@@ -133,7 +135,12 @@ public class ProductService : IProductService
         
         foreach (var p in products.Items)
         {
-            p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
+            if (p.ImageUrl != null)
+            {
+                p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
+                
+            }
+            
             
         }
         

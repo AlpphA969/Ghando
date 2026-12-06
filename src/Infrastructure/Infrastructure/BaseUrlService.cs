@@ -13,5 +13,5 @@ public class BaseUrlService : IBaseUrlService
     }
 
     public string BaseUrl => _accessor.HttpContext.Request.Scheme + "://" +
-                             _accessor.HttpContext.Request.Host;
+                             _accessor.HttpContext.Request.Host + "/uploads/";
 }

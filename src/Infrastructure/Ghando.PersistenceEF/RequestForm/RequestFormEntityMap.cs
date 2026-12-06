@@ -25,7 +25,10 @@ public class RequestFormEntityMap : IEntityTypeConfiguration<Entity.RequestForm>
         
         builder.Property(x => x.UpdatedAt);
 
-        builder.Property(x => x.Status);
+        builder.Property(x => x.Status)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .IsRequired();;
        
         
     }
