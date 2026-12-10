@@ -137,7 +137,7 @@ public class ProductService : IProductService
         {
             if (p.ImageUrl != null)
             {
-                p.ImageUrl = _baseUrlService.BaseUrl + "/"+ p.ImageUrl;
+                p.ImageUrl = _baseUrlService.BaseUrl+ p.ImageUrl;;
                 
             }
             
