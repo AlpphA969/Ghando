@@ -1,3 +1,4 @@
+using Ghando.Entity;
 using Ghando.PersistenceEF.Extensions;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
@@ -10,10 +11,11 @@ namespace Ghando.PersistenceEF.Product;
 public class ProductRepository : IProductsRepository
 {
     private readonly DbSet<Entity.Product> _products;
-
+    private readonly DbSet<Entity.ProductCategory> _productCategory;
 
     public ProductRepository(EFDataContext context)
     {
+        _productCategory = context.Set<ProductCategory>();
 
         _products = context.Set<Entity.Product>();
     }
@@ -78,6 +80,26 @@ public class ProductRepository : IProductsRepository
     {
         var result =
             await _products.AnyAsync(p => p.Name == name, cancellationToken);
+        return result;
+    }
+
+    public  async Task<PagedListResult<GetProductByCategoryDto>> GetProductCategoriesAsync(
+        Guid categroyId,
+        PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _productCategory.Where(product =>
+                product.CategoryId.Equals(categroyId))
+            .OrderBy(product => product.CategoryId)
+            .Select(p => new GetProductByCategoryDto
+            {
+                Name = p.Product.Name,
+                Description = p.Product.Description,
+                ImageUrl = p.Product.ImageUrl,
+                CategoryTitles= p.Product.ProductCategories.Select(p=> p.Category.Title).ToList()
+            })
+            .ToPagedListAsync(pagination, cancellationToken);
+
         return result;
     }
 }

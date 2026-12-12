@@ -1,4 +1,4 @@
-namespace Ghando.Service.ProductCategories.Contracts.Dto;
+namespace Ghando.Service.Products.Contracts.Dto;
 
 public class GetProductByCategoryDto
 {
@@ -7,9 +7,9 @@ public class GetProductByCategoryDto
     public  string? Description { get; set; }
     
     public  string? ImageUrl { get; set; }
-    
-    public  List<Guid>? Categories { get; set; }
-    
-    
-    
+
+    public List<string> CategoryTitles { get; set; } = []; 
+
+
+
 }

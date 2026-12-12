@@ -147,4 +147,24 @@ public class ProductService : IProductService
         return products;
         
     }
+
+    public async Task<Result<PagedListResult<GetProductByCategoryDto>>> GetProductsByCategory(
+        Guid categoryId, 
+        PaginationDto pagination, 
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _repository
+            .GetProductCategoriesAsync(
+                categoryId,
+                pagination, 
+                cancellationToken);
+        
+        foreach (var p in result.Items)
+        {
+            if (p.ImageUrl != null)
+                p.ImageUrl = _baseUrlService.BaseUrl+ p.ImageUrl;;
+        }
+
+        return result;
+    }
 }
