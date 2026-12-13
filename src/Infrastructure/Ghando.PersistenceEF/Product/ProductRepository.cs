@@ -83,13 +83,13 @@ public class ProductRepository : IProductsRepository
         return result;
     }
 
-    public  async Task<PagedListResult<GetProductByCategoryDto>> GetProductCategoriesAsync(
+    public  async Task<PagedListResult<GetProductByCategoryDto>> GetProductsCategoriesAsync(
         Guid categroyId,
         PaginationDto pagination,
         CancellationToken cancellationToken = default)
     {
         var result = await _productCategory.Where(product =>
-                product.CategoryId.Equals(categroyId))
+                product.CategoryId == categroyId)
             .OrderBy(product => product.CategoryId)
             .Select(p => new GetProductByCategoryDto
             {

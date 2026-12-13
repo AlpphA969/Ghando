@@ -154,7 +154,7 @@ public class ProductService : IProductService
         CancellationToken cancellationToken = default)
     {
         var result = await _repository
-            .GetProductCategoriesAsync(
+            .GetProductsCategoriesAsync(
                 categoryId,
                 pagination, 
                 cancellationToken);

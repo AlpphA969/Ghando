@@ -23,7 +23,7 @@ public interface IProductsRepository
         string name,
         CancellationToken cancellationToken = default);
     
-    Task<PagedListResult<GetProductByCategoryDto>> GetProductCategoriesAsync(
+    Task<PagedListResult<GetProductByCategoryDto>> GetProductsCategoriesAsync(
         Guid categroyId , 
         PaginationDto pagination , 
         CancellationToken cancellationToken = default  

@@ -50,9 +50,9 @@ public class ProductController : ControllerBase
             pagination, 
             cancellationToken);
     }
-    
+    [HttpGet("{id:guid}")]
     public async Task<Result<PagedListResult<GetProductByCategoryDto>>> GetProductsByCategoryAsync(
-        Guid categoryId,
+        [FromRoute] Guid categoryId,
         [FromQuery] PaginationDto pagination,
         CancellationToken cancellationToken = default)
         => await _productService.GetProductsByCategory(categoryId, pagination, cancellationToken);
