@@ -1,4 +1,6 @@
 using Ghando.Entity;
+using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 
 namespace Ghando.Service.ProductCategories.Contracts;
 
@@ -9,9 +11,11 @@ public interface IProductCategoryRepository
     
     void DeleteProductCategory(ProductCategory prouctCategory);
     
-    Task<List<ProductCategory>> GetProductCategoriesByProductIdAsync(
-        Guid productId,
+    Task<List<ProductCategory>> GetProductCategoriesByProductIdAsync(Guid productId,
+        PaginationDto pagination,
         CancellationToken cancellationToken = default);
-    
-    
+
+
+
+
 }

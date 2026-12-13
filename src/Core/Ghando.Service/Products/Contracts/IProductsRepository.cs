@@ -1,4 +1,3 @@
-using Ghando.Entity;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
 using Ghando.Service.Products.Contracts.Dto;
@@ -23,5 +22,12 @@ public interface IProductsRepository
     Task<bool> IsProductExistsByName(
         string name,
         CancellationToken cancellationToken = default);
+    
+    Task<PagedListResult<GetProductByCategoryDto>> GetProductsCategoriesAsync(
+        Guid categroyId , 
+        PaginationDto pagination , 
+        CancellationToken cancellationToken = default  
+    );
+
         
 }

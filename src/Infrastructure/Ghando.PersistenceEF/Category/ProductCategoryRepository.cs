@@ -1,5 +1,9 @@
 using Ghando.Entity;
+using Ghando.PersistenceEF.Extensions;
+using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 using Ghando.Service.ProductCategories.Contracts;
+using Ghando.Service.Products.Contracts.Dto;
 using Microsoft.EntityFrameworkCore;
 
 namespace Ghando.PersistenceEF.Category;
@@ -27,7 +31,8 @@ public class ProductCategoryRepository : IProductCategoryRepository
         _productCategories.Remove(prouctCategory);
     }
 
-    public async Task<List<ProductCategory>> GetProductCategoriesByProductIdAsync(Guid productId, 
+    public async Task<List<ProductCategory>> GetProductCategoriesByProductIdAsync(Guid productId,
+        PaginationDto pagination,
         CancellationToken cancellationToken = default)
     {
       List<ProductCategory>  result = await _productCategories
@@ -36,4 +41,6 @@ public class ProductCategoryRepository : IProductCategoryRepository
 
       return result;
     }
+
+
 }

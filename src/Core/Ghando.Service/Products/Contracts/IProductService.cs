@@ -1,4 +1,3 @@
-using Ghando.Entity;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
 using Ghando.Service.Products.Contracts.Dto;
@@ -20,4 +19,10 @@ public interface IProductService
         PaginationDto pagination,
         CancellationToken cancellationToken = default);
     
+    Task<Result<PagedListResult<GetProductByCategoryDto>>> GetProductsByCategory(
+        Guid categoryId,
+        PaginationDto pagination, 
+        CancellationToken cancellationToken = default);
+
+
 }
