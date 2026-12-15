@@ -21,7 +21,8 @@ public class ProductService : IProductService
     public ProductService(
         IProductsRepository repository, 
         IUnitOfWork unitOfWork ,  
-        ICategoryRepository categories, IFileService fileService,
+        ICategoryRepository categories, 
+        IFileService fileService,
         IBaseUrlService baseUrlService)
     {
         _repository = repository;

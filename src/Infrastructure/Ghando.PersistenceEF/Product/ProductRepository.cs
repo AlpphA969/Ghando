@@ -47,7 +47,8 @@ public class ProductRepository : IProductsRepository
 
                 UpdatedAt = p.UpdatedAt,
 
-                Categories = p.ProductCategories.Select(pc => pc.CategoryId).ToList()
+                Categories = p.ProductCategories
+                    .Select(pc => pc.Category.Title).ToList()
             })
             .ToPagedListAsync(pagination, cancellationToken);
     }

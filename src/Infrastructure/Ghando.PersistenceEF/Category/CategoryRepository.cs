@@ -56,8 +56,10 @@ public class CategoryRepository  : ICategoryRepository
                 {
                     Id = c.Id,
                     Title = c.Title,
+                    ImageUrl = c.ImageUrl,
                 })
                 .ToPagedListAsync(pagination, cancellationToken);
+        
         return result;
     }
 }
