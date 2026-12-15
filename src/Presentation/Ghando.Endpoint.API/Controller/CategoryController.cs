@@ -19,7 +19,7 @@ public class CategoryController : ControllerBase
 
     [HttpPost]
     public async Task<Result<Guid>> AddAsync(
-        AddCategoryDto dto,
+        [FromForm] AddCategoryDto dto,
         CancellationToken cancellationToken)
     {
         var result = await _service.AddAsync(dto, cancellationToken);
