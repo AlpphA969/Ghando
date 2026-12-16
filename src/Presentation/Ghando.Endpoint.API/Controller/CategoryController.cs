@@ -2,6 +2,8 @@ using Ghando.Service.Categories.Contracts;
 using Ghando.Service.Categories.Contracts.Dto;
 using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
+using Ghando.Service.Products.Contracts;
+using Ghando.Service.Products.Contracts.Dto;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Ghando.Endpoint.API.Controller;
@@ -11,10 +13,12 @@ namespace Ghando.Endpoint.API.Controller;
 public class CategoryController : ControllerBase
 {
     private readonly ICategoryService _service;
+    private readonly IProductService _productService;
 
-    public CategoryController(ICategoryService service)
+    public CategoryController(ICategoryService service, IProductService productService)
     {
         _service = service;
+        _productService = productService;
     }
 
     [HttpPost]
@@ -35,5 +39,19 @@ public class CategoryController : ControllerBase
         var result = await _service.GetCategoriesAsync(pagination, cancellationToken);
         
         return result;
+    }
+
+    [HttpGet("{categoryId:guid}/products")]
+    public async Task<Result<PagedListResult<GetProductByCategoryDto>>> GetProductsByCategoryAsync(
+        [FromRoute] Guid categoryId,
+        [FromQuery] PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        var products = await _productService.GetProductsByCategory(
+            categoryId,
+            pagination,
+            cancellationToken);
+
+        return products;
     }
 }
