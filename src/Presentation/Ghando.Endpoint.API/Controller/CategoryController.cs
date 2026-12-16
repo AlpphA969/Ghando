@@ -31,12 +31,10 @@ public class CategoryController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<Result<PagedListResult<GetCategoryDto>>>
-        GetCategoriesAsync(
-            [FromQuery] PaginationDto pagination,
-            CancellationToken cancellationToken = default)
+    public async Task<Result<List<GetCategoryDto>>> GetCategoriesAsync(
+        CancellationToken cancellationToken = default)
     {
-        var result = await _service.GetCategoriesAsync(pagination, cancellationToken);
+        var result = await _service.GetAllCategoriesAsync(cancellationToken);
         
         return result;
     }

@@ -62,4 +62,19 @@ public class CategoryRepository  : ICategoryRepository
         
         return result;
     }
+
+    public async Task<List<GetCategoryDto>> GetAllCategoriesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _categories
+            .Select(c => new GetCategoryDto
+            {
+                Id = c.Id,
+                Title = c.Title,
+                ImageUrl = c.ImageUrl,
+            })
+            .ToListAsync(cancellationToken);
+
+        return result;
+    }
 }

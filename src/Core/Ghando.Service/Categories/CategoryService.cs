@@ -81,4 +81,20 @@ public class CategoryService : ICategoryService
 
         return result;
     }
+
+    public async Task<Result<List<GetCategoryDto>>> GetAllCategoriesAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _repository.GetAllCategoriesAsync(cancellationToken);
+
+        foreach (var c in result)
+        {
+            if (c.ImageUrl != null)
+            {
+                c.ImageUrl = _baseUrlService.BaseUrl + c.ImageUrl;
+            }
+        }
+
+        return result;
+    }
 }

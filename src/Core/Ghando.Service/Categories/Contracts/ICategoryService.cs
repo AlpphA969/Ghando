@@ -14,6 +14,6 @@ public interface ICategoryService
         PaginationDto  pagination,
         CancellationToken cancellationToken = default);
 
-
-
+    Task<Result<List<GetCategoryDto>>> GetAllCategoriesAsync(
+        CancellationToken cancellationToken = default);
 }
