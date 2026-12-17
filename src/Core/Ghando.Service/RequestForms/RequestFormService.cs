@@ -25,10 +25,8 @@ public class RequestFormService : IRequestFormService
     {
         var requestform = new RequestForm
         {
-            FirstName = dto.FirstName,
-
-            LastName = dto.LastName,
-
+            Name = dto.Name ,
+            
             PhoneNumber = dto.PhoneNumber,
 
             Text = dto.Text,
