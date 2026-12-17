@@ -1,4 +1,5 @@
 using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 using Ghando.Service.RequestForms.Contracts;
 using Ghando.Service.RequestForms.Contracts.Dto;
 using Microsoft.AspNetCore.Mvc;
@@ -24,6 +25,18 @@ public class RequestFormController :  ControllerBase
         var result = await _service.AddRequestFormAsync(
             dto, 
             cancellationToken);
+        return result;
+    }
+
+    [HttpGet]
+    public async Task<Result<PagedListResult<GetRequestFormDto>>> GetRequestFormsAsync(
+        [FromQuery] PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _service.GetRequestFormsAsync(
+            pagination,
+            cancellationToken);
+
         return result;
     }
     

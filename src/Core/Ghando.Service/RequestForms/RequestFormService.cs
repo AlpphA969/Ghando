@@ -1,5 +1,6 @@
 using Ghando.Entity;
 using Ghando.Service.Contracts;
+using Ghando.Service.Contracts.Dto;
 using Ghando.Service.RequestForms.Contracts;
 using Ghando.Service.RequestForms.Contracts.Dto;
 
@@ -42,6 +43,17 @@ public class RequestFormService : IRequestFormService
         
         await _unitOfWork.SaveChangesAsync(cancellationToken);
         
+        return result;
+    }
+
+    public async Task<Result<PagedListResult<GetRequestFormDto>>> GetRequestFormsAsync(
+        PaginationDto pagination,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _requestFormRepository.GetRequestFormsAsync(
+            pagination,
+            cancellationToken);
+
         return result;
     }
 }
