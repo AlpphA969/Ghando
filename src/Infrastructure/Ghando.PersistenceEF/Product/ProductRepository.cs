@@ -69,7 +69,7 @@ public class ProductRepository : IProductsRepository
                 Name = p.Name,
                 Description = p.Description,
                 ImageUrl = p.ImageUrl,
-                CategoryIds = p.ProductCategories.Select(pc => pc.CategoryId).ToList()
+                CategoryIds = p.ProductCategories.Select(pc=> pc.Category.Title).ToList()
             })
             .ToPagedListAsync(pagination, cancellationToken);
         
