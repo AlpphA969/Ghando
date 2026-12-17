@@ -11,9 +11,7 @@ public class RequestFormEntityMap : IEntityTypeConfiguration<Entity.RequestForm>
         
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.FirstName).HasMaxLength(100).IsRequired();
-        
-        builder.Property(x => x.LastName).HasMaxLength(100).IsRequired();
+        builder.Property(x => x.Name).HasMaxLength(100).IsRequired();
 
         builder.Property(x => x.Text).HasMaxLength(4000).IsRequired();
         
