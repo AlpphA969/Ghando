@@ -1,3 +1,4 @@
+using System.Text;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Ghando.PersistenceEF;
@@ -5,6 +6,10 @@ using Ghando.Service;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using DotNetEnv;
+using Infrastructure;
+using Infrastructure.identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Ghando.Endpoint.API;
 
@@ -31,9 +36,40 @@ public class Program
             option.UseNpgsql(connectionString));
         
         builder.Services.AddOpenApi();
+
+        builder.Services.AddInfrastructure(builder.Configuration);
         
         builder.Services.AddControllers();
         
+        var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName)
+                              .Get<JwtSettings>()
+                          ?? throw new InvalidOperationException(
+                              "JWT settings are not configured.");
+
+        builder.Services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme =
+                JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme =
+                JwtBearerDefaults.AuthenticationScheme;
+
+        }).AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = jwtSettings.Audience,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(jwtSettings.Key)),
+                ClockSkew = TimeSpan.Zero
+
+            };
+        });
+
+        builder.Services.AddAuthentication();
         
         var allowedOrigins = builder.Configuration
             .GetSection("Cors:AllowedOrigins")
