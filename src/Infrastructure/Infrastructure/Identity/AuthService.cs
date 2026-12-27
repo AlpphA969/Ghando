@@ -12,13 +12,16 @@ public class AuthService : IAuthService
 {
     private readonly UserManager<User>  _userManager;
     private readonly ITokenService  _tokenService;
+    private readonly RoleManager<IdentityRole<Guid>> _roleManager;
 
     public AuthService(
         UserManager<User> userManager,
-        ITokenService tokenService)
+        ITokenService tokenService,
+        RoleManager<IdentityRole<Guid>> roleManager)
     {
         _userManager = userManager;
         _tokenService = tokenService;
+        _roleManager = roleManager;
     }
 
     public async Task<Result<string>> LoginAsync(
@@ -32,19 +35,60 @@ public class AuthService : IAuthService
             return AuthErrors.UserNotFound();
         }
         
-        var passwordValid = await _userManager.CheckPasswordAsync(user, dto.Password);
+        var isPasswordValid = await _userManager.CheckPasswordAsync(
+            user, 
+            dto.Password);
 
-        if (!passwordValid)
+        if (!isPasswordValid)
         {
             return AuthErrors.WrongPassword();
 
         }
         
-        var token = await _tokenService.GenerateTokenAsync(user,cancellationToken);
+        var token = await _tokenService.GenerateTokenAsync(
+            user,
+            cancellationToken);
 
         return token;
-
-
-
     }
+    
+    public async Task<Result> SeedAdminAsync()
+    {
+        if (!await _roleManager.RoleExistsAsync("Admin"))
+        {
+            
+            var roleResult = await _roleManager.CreateAsync(new IdentityRole<Guid>("Admin"));
+            if (!roleResult.Succeeded)
+                return Fail("Admin.RoleCreationFailed", roleResult);
+        }
+
+        var user = await _userManager.FindByNameAsync("Admin");
+        if (user is null)
+        {
+            user = new User
+            {
+                UserName = "Admin",
+                PhoneNumber = "09016847919"
+            };
+
+            var createResult = await _userManager.CreateAsync(user, "09177291540");
+            if (!createResult.Succeeded)
+                return Fail("Admin.UserCreationFailed", createResult);
+        }
+
+        if (!await _userManager.IsInRoleAsync(user, "Admin"))
+        {
+            var assignResult = await _userManager.AddToRoleAsync(user, "Admin");
+            if (!assignResult.Succeeded)
+                return Fail("Admin.RoleAssignmentFailed", assignResult);
+        }
+
+        return Result.Success();
+    }
+
+    private static Result Fail(string code, IdentityResult result) =>
+        Result.Failure(new Error(
+            code,
+            ErrorType.Validation,
+            string.Join("; ", result.Errors.Select(e => e.Description))));
 }

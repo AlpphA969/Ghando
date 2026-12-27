@@ -1,23 +1,34 @@
+using Autofac;
 using Infrastructure.identity;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Infrastructure;
 
-public static class DependencyInjection
+public class InfrastructureModule : Module
 {
-    public static IServiceCollection AddInfrastructure(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    
+    private readonly IConfiguration _configuration;
+
+    public InfrastructureModule(IConfiguration configuration)
     {
-        var jwtSettings = configuration.GetSection(JwtSettings.SectionName)
+        _configuration = configuration;
+    }
+
+    protected override void Load(ContainerBuilder builder)
+    {
+        var assembly = typeof(InfrastructureModule).Assembly;
+        builder.RegisterAssemblyTypes(assembly)
+            .Where(type => type.Name.EndsWith("Service"))
+            .AsImplementedInterfaces()
+            .InstancePerLifetimeScope();
+        
+        var jwtSettings = _configuration
+                              .GetSection("Jwt")
                               .Get<JwtSettings>()
-                          ?? throw new InvalidOperationException(
-                              "JWT settings are not configured.");
-
-        services.AddSingleton(jwtSettings);
-
-        return services;
-
+                          ?? throw new InvalidOperationException("JwtSettings section is missing.");
+        
+        builder.RegisterInstance(jwtSettings)
+            .AsSelf()
+            .SingleInstance();
     }
 }
