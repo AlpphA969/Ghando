@@ -16,6 +16,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Core\Ghando.Service\Ghando.Service.csproj" />
+      <ProjectReference Include="..\..\Infrastructure\Ghando.Identity.PersistenceEF\Ghando.Identity.PersistenceEF.csproj" />
       <ProjectReference Include="..\..\Infrastructure\Ghando.PersistenceEF\Ghando.PersistenceEF.csproj" />
     </ItemGroup>
 

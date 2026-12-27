@@ -12,6 +12,24 @@ public abstract class Result
 
     public bool IsSuccess { get; private set; }
     public Error? Error { get; private set; }
+    
+    public static Result Success()
+    {
+        return new SuccessResult();
+    }
+
+    public static Result Failure(Error error)
+    {
+        return new FailureResult(error);
+    }
+    
+    private sealed class SuccessResult() : Result(true, null)
+    {
+    }
+
+    private sealed class FailureResult(Error error) : Result(false, error)
+    {
+    }
 }
 
 public class Result<T> : Result
