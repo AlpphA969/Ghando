@@ -16,7 +16,6 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    [AllowAnonymous]
     public async Task<Result<string>> Login(
         [FromBody] LoginDto dto,
         CancellationToken cancellationToken = default)
