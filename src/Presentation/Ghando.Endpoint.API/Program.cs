@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using DotNetEnv;
@@ -83,7 +84,11 @@ public class Program
 
         // Web
         builder.Services.AddHttpContextAccessor();
-        builder.Services.AddControllers();
+        builder.Services.AddControllers().AddJsonOptions(options =>
+        {
+            options.JsonSerializerOptions.Converters.Add(
+                new JsonStringEnumConverter(null,false));
+        });
 
         var allowedOrigins = builder.Configuration
             .GetSection("Cors:AllowedOrigins")
@@ -151,7 +156,7 @@ public class Program
         app.UseCors("Frontend");
         app.UseAuthentication();
         app.UseAuthorization();
-        app.MapControllers().RequireAuthorization();
+        app.MapControllers();
 
         await app.AddSeedData();
         app.Run();

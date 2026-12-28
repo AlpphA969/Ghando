@@ -2,6 +2,7 @@ using Ghando.Service.Contracts;
 using Ghando.Service.Contracts.Dto;
 using Ghando.Service.Products.Contracts;
 using Ghando.Service.Products.Contracts.Dto;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Ghando.Endpoint.API.Controller;
@@ -17,6 +18,7 @@ public class ProductController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<Result<Guid>> AddProductAsync(
         AddProductDto dto, 
         CancellationToken cancellationToken = default)
